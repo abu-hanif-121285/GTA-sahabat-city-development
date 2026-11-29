@@ -13,6 +13,7 @@ Start with **Masjid Bersih**: speak to Pak Rahman, accept the mission, collect t
 - Procedural open-world city with mosque, school, market, park, homes, hospital, orphanage, and community hall.
 - Collision-aware movement, third-person camera, animated GLB character rigs, 12 interactive NPCs, bicycle, and dynamic lighting/weather.
 - 30 main missions and 50 distinct side missions, inventory, XP, kindness coins, achievements, and educational reflections.
+- Mission **Teman Baru** adapts to the player's gender: girls meet Kak Aisyah, boys meet Kak Arif. The quest marker, journal, dialogue, and in-world NPC all switch together.
 - Interactive map, fast travel, character customization, quality settings, and mobile multitouch controls.
 - Real PostgreSQL-backed multiplayer rooms for 2–8 players, private codes, position synchronization, emotes, report/block controls, and server-validated cooperative contributions.
 - Authenticated teacher dashboard, student activity reports, mission availability controls, custom missions, and verified learning materials.

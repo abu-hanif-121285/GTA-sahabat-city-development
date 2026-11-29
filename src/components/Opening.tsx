@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { ArrowRight, Backpack, Bell, BookOpen, Coins, Compass, Gift, HelpCircle, Map, Menu, Play, Settings2, Sparkles, Star, Trophy, Users, UserRound, Hand, MoveUp, Footprints } from 'lucide-react';
-import { MISSIONS, getNPC } from '@/game/data';
+import { MISSIONS, getNPC, missionNpcId } from '@/game/data';
 import type { PlayerState } from '@/game/types';
 
 const MENU = [
@@ -22,7 +22,7 @@ function Portrait({ gender, size = 48 }: { gender: PlayerState['gender']; size?:
 function Profile({ state, variant = 'menu' }: { state: PlayerState; variant?: 'menu' | 'home' }) {
   return <div className={variant === 'home' ? 'home-avatar' : 'menu-profile'}>
     <Portrait gender={state.gender} size={variant === 'home' ? 54 : 48} />
-    <div className="opening-profile-copy"><strong>{state.name === 'Sahabat' ? 'Sahabat Player' : state.name}<span>Lv. {Math.floor(state.xp / 300) + 1}</span></strong><div className="xp-track"><i style={{ width: `${Math.max(7, state.xp % 300 / 3)}%` }} /></div><small>XP {state.xp % 300} / 300</small></div>
+    <div className="opening-profile-copy"><strong>{state.name}<span>Lv. {Math.floor(state.xp / 300) + 1}</span></strong><div className="xp-track"><i style={{ width: `${Math.max(7, state.xp % 300 / 3)}%` }} /></div><small>XP {state.xp % 300} / 300</small></div>
   </div>;
 }
 
@@ -62,7 +62,7 @@ export function HomePanel({ state, onClose, onAction }: { state: PlayerState; on
   const collected = state.collected.filter(id => id.startsWith(mission.id)).length;
   const steps = isMasjid
     ? [{ label: 'Ambil sapu di dekat masjid', done: (state.inventory.broom || 0) > 0 || state.missionStep >= 2 }, { label: `Bersihkan halaman masjid (${collected}/3)`, done: collected >= 3 }, { label: 'Kembalikan sapu ke Pak Rahman', done: state.completed.includes(mission.id) }]
-    : [{ label: `Temui ${getNPC(mission.npc).name}`, done: state.missionStep >= 1 }, { label: mission.target, done: state.missionStep >= 2 }, { label: 'Selesaikan misi & refleksi', done: state.completed.includes(mission.id) }];
+    : [{ label: `Temui ${getNPC(missionNpcId(mission,state.gender)).name}`, done: state.missionStep >= 1 }, { label: mission.target, done: state.missionStep >= 2 }, { label: 'Selesaikan misi & refleksi', done: state.completed.includes(mission.id) }];
   return <div className="home-screen cinematic-home">
     <div className="home-scene" aria-hidden="true" /><div className="home-lightwash" aria-hidden="true" />
     <header className="home-top"><Profile state={state} variant="home" /><CoinsPill coins={state.coins} className="home-coin" /><div className="home-icons"><button onClick={() => onAction('achievements')} aria-label="Pencapaian"><Gift size={21} /></button><button onClick={() => onAction('missions')} aria-label="Misi"><Bell size={21} /><span className="dot-notif" /></button><button onClick={() => onAction('settings')} aria-label="Pengaturan"><Menu size={21} /></button></div><button className="home-minimap" onClick={() => onAction('map')} aria-label="Buka peta kota"><svg viewBox="0 0 100 80" aria-hidden="true"><rect width="100" height="80" fill="#a2c988"/><path d="M0 36H100M0 58H100M25 0V80M50 0V80M75 0V80" stroke="#f8f4d8" strokeWidth="7"/><path d="M0 36H100M0 58H100M25 0V80M50 0V80M75 0V80" stroke="#849896" strokeWidth="3"/><rect x="55" y="7" width="19" height="16" rx="2" fill="#efd0a1"/><circle cx="64" cy="15" r="6" fill="#e8bf55"/><rect x="29" y="60" width="15" height="13" fill="#8cac6c"/><circle cx="36" cy="68" r="4" fill="#79bac2"/><path d="M48 42 L52 54 L46 51 L54 51 Z" fill="#34966b" stroke="#fff" strokeWidth="1.5"/></svg><span>N</span></button></header>
